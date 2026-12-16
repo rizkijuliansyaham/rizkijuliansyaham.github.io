@@ -163,6 +163,34 @@
   });
 
   // ---------------------------------------------------------------------------
+  // 4b. Career Timeline Chronological Order Toggle (Newest <-> Oldest)
+  // ---------------------------------------------------------------------------
+  var timelineList = document.getElementById("career-timeline");
+  var sortButtons = document.querySelectorAll(".timeline-sort-btn");
+  var currentTimelineOrder = "newest";
+
+  if (timelineList && sortButtons.length) {
+    sortButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var order = btn.getAttribute("data-order");
+        if (order === currentTimelineOrder) return;
+        currentTimelineOrder = order;
+
+        var items = Array.prototype.slice.call(timelineList.children);
+        items.reverse().forEach(function (item) {
+          timelineList.appendChild(item);
+        });
+
+        sortButtons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
   // 5. Scroll Reveal Animation
   // ---------------------------------------------------------------------------
   var revealEls = document.querySelectorAll(".reveal");

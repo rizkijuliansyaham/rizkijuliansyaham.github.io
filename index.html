@@ -433,93 +433,205 @@
           <h2 data-en="My <strong>Resume</strong>">Riwayat <strong>Karier &amp; Pendidikan</strong></h2>
         </div>
 
-        <h3 class="resume-subsection-title reveal" data-en="Experience">Pengalaman Kerja</h3>
-        <div class="resume-grid">
-          <article class="resume-item featured reveal">
-            <span class="resume-date">
-              <svg width="14" height="14"><use href="#i-calendar"/></svg>
-              <span data-en="10/2025 – Present">10/2025 – Sekarang</span>
-              <span class="badge-current" data-en="Current">Saat Ini</span>
-            </span>
-            <h4>Application Developer — Senior Technical Lead (Mobile)</h4>
-            <p data-en="Senior technical lead: end-to-end development, code reviews, and mentoring junior developers.">
-              Senior technical lead: pengembangan end-to-end, code review, dan mentoring developer junior.
-            </p>
-            <span class="school">PT Mitra Integrasi Informatika</span>
-          </article>
-
-          <article class="resume-item reveal">
-            <span class="resume-date">
-              <svg width="14" height="14"><use href="#i-calendar"/></svg>
-              <span>06/2025 – 03/2026</span>
-            </span>
-            <h4>Mobile Developer (Part-time, Remote)</h4>
-            <p data-en="Delivered key features of the MedRoyale app, contributing to a successful MVP launch.">
-              Mengerjakan fitur-fitur utama aplikasi MedRoyale yang berkontribusi pada peluncuran MVP yang sukses.
-            </p>
-            <span class="school">Medroyale</span>
-          </article>
-
-          <article class="resume-item reveal">
-            <span class="resume-date">
-              <svg width="14" height="14"><use href="#i-calendar"/></svg>
-              <span>05/2025 – 10/2025</span>
-            </span>
-            <h4 data-en="Application Developer (Contract, Onsite)">Application Developer (Kontrak, Onsite)</h4>
-            <p data-en="Onsite at client locations; delivered tailored mobile application solutions for enterprise clients.">
-              Bekerja onsite di lokasi klien; menghadirkan solusi aplikasi mobile sesuai kebutuhan klien enterprise.
-            </p>
-            <span class="school">IBM</span>
-          </article>
-
-          <article class="resume-item reveal">
-            <span class="resume-date">
-              <svg width="14" height="14"><use href="#i-calendar"/></svg>
-              <span>09/2024 – 04/2025</span>
-            </span>
-            <h4>Mobile Developer</h4>
-            <p data-en="Built and maintained client apps; managed end-to-end iOS &amp; Android releases.">
-              Membangun dan memelihara aplikasi klien; mengelola rilis iOS &amp; Android dari awal hingga akhir.
-            </p>
-            <span class="school">PT Xsis Mitra Utama</span>
-          </article>
-
-          <article class="resume-item reveal">
-            <span class="resume-date">
-              <svg width="14" height="14"><use href="#i-calendar"/></svg>
-              <span>09/2022 – 08/2024</span>
-            </span>
-            <h4>Mobile Developer (Project Team Leader)</h4>
-            <p data-en="Led the project team; maintained, built, and released enterprise apps and modules.">
-              Memimpin tim proyek; memelihara, membangun, dan merilis aplikasi serta modul enterprise.
-            </p>
-            <span class="school">PT Qtasnim Digital Teknologi</span>
-          </article>
-
-          <article class="resume-item reveal">
-            <span class="resume-date">
-              <svg width="14" height="14"><use href="#i-calendar"/></svg>
-              <span>06/2022 – 08/2022</span>
-            </span>
-            <h4 data-en="Flutter Developer (Contract)">Flutter Developer (Kontrak)</h4>
-            <p data-en="Flutter-based web platform: UI implementation and feature integration.">
-              Platform web berbasis Flutter: implementasi UI dan integrasi fitur.
-            </p>
-            <span class="school">PT Lumbung Mandiri Bersama</span>
-          </article>
-
-          <article class="resume-item reveal">
-            <span class="resume-date">
-              <svg width="14" height="14"><use href="#i-calendar"/></svg>
-              <span>03/2021 – 03/2022</span>
-            </span>
-            <h4 data-en="Programmer Support (Contract)">Programmer Support (Kontrak)</h4>
-            <p data-en="Bug tracking and user support during trial monitoring.">
-              Pelacakan bug dan dukungan pengguna selama monitoring masa uji coba.
-            </p>
-            <span class="school">PT Kasyr Sibernetika Indonesia</span>
-          </article>
+        <div class="timeline-header reveal">
+          <div>
+            <h3 class="resume-subsection-title" style="margin-bottom:4px" data-en="Work Experience">Pengalaman Kerja</h3>
+            <p class="timeline-caption" data-en="Chronological career progression from 2021 to present.">Alur perkembangan karier secara kronologis dari 2021 hingga saat ini.</p>
+          </div>
+          <div class="timeline-sort" role="group" aria-label="Urutan pengalaman kerja">
+            <button type="button" class="timeline-sort-btn active" data-order="newest" aria-pressed="true" data-en="Newest &rarr; Oldest">Terbaru &rarr; Lama</button>
+            <button type="button" class="timeline-sort-btn" data-order="oldest" aria-pressed="false" data-en="Oldest &rarr; Newest">Lama &rarr; Terbaru</button>
+          </div>
         </div>
+
+        <ol id="career-timeline" class="career-timeline">
+          <li class="timeline-entry is-current reveal">
+            <div class="timeline-side">
+              <span class="timeline-year">2025</span>
+              <span class="timeline-period" data-en="10/2025 – Present">10/2025 – Sekarang</span>
+              <span class="timeline-duration is-active" data-en="Current">Saat Ini</span>
+            </div>
+            <div class="timeline-rail" aria-hidden="true">
+              <span class="timeline-node is-current"></span>
+            </div>
+            <article class="resume-item timeline-card">
+              <div class="timeline-card-top">
+                <span class="school">PT Mitra Integrasi Informatika</span>
+                <span class="badge-current" data-en="Current · Lead">Saat Ini · Lead</span>
+              </div>
+              <div class="timeline-mobile-meta">
+                <svg width="13" height="13"><use href="#i-calendar"/></svg>
+                <span data-en="10/2025 – Present">10/2025 – Sekarang</span>
+              </div>
+              <h4>Application Developer — Senior Technical Lead (Mobile)</h4>
+              <p data-en="Senior technical lead: end-to-end development, code reviews, and mentoring junior developers.">
+                Senior technical lead: pengembangan end-to-end, code review, dan mentoring developer junior.
+              </p>
+            </article>
+          </li>
+
+          <li class="timeline-entry reveal">
+            <div class="timeline-side">
+              <span class="timeline-year">2025</span>
+              <span class="timeline-period">06/2025 – 03/2026</span>
+              <span class="timeline-duration" data-en="10 mos">10 bln</span>
+            </div>
+            <div class="timeline-rail" aria-hidden="true">
+              <span class="timeline-node"></span>
+            </div>
+            <article class="resume-item timeline-card">
+              <div class="timeline-card-top">
+                <span class="school">Medroyale</span>
+                <span class="role-pill">Part-time · Remote</span>
+              </div>
+              <div class="timeline-mobile-meta">
+                <svg width="13" height="13"><use href="#i-calendar"/></svg>
+                <span>06/2025 – 03/2026</span>
+                <span class="meta-sep">&middot;</span>
+                <span data-en="10 mos">10 bln</span>
+              </div>
+              <h4>Mobile Developer</h4>
+              <p data-en="Delivered key features of the MedRoyale app, contributing to a successful MVP launch.">
+                Mengerjakan fitur-fitur utama aplikasi MedRoyale yang berkontribusi pada peluncuran MVP yang sukses.
+              </p>
+            </article>
+          </li>
+
+          <li class="timeline-entry reveal">
+            <div class="timeline-side">
+              <span class="timeline-year">2025</span>
+              <span class="timeline-period">05/2025 – 10/2025</span>
+              <span class="timeline-duration" data-en="6 mos">6 bln</span>
+            </div>
+            <div class="timeline-rail" aria-hidden="true">
+              <span class="timeline-node"></span>
+            </div>
+            <article class="resume-item timeline-card">
+              <div class="timeline-card-top">
+                <span class="school">IBM</span>
+                <span class="role-pill" data-en="Contract · Onsite">Kontrak · Onsite</span>
+              </div>
+              <div class="timeline-mobile-meta">
+                <svg width="13" height="13"><use href="#i-calendar"/></svg>
+                <span>05/2025 – 10/2025</span>
+                <span class="meta-sep">&middot;</span>
+                <span data-en="6 mos">6 bln</span>
+              </div>
+              <h4>Application Developer</h4>
+              <p data-en="Onsite at client locations; delivered tailored mobile application solutions for enterprise clients.">
+                Bekerja onsite di lokasi klien; menghadirkan solusi aplikasi mobile sesuai kebutuhan klien enterprise.
+              </p>
+            </article>
+          </li>
+
+          <li class="timeline-entry reveal">
+            <div class="timeline-side">
+              <span class="timeline-year">2024</span>
+              <span class="timeline-period">09/2024 – 04/2025</span>
+              <span class="timeline-duration" data-en="8 mos">8 bln</span>
+            </div>
+            <div class="timeline-rail" aria-hidden="true">
+              <span class="timeline-node"></span>
+            </div>
+            <article class="resume-item timeline-card">
+              <div class="timeline-card-top">
+                <span class="school">PT Xsis Mitra Utama</span>
+                <span class="role-pill">Full-time</span>
+              </div>
+              <div class="timeline-mobile-meta">
+                <svg width="13" height="13"><use href="#i-calendar"/></svg>
+                <span>09/2024 – 04/2025</span>
+                <span class="meta-sep">&middot;</span>
+                <span data-en="8 mos">8 bln</span>
+              </div>
+              <h4>Mobile Developer</h4>
+              <p data-en="Built and maintained client apps; managed end-to-end iOS &amp; Android releases.">
+                Membangun dan memelihara aplikasi klien; mengelola rilis iOS &amp; Android dari awal hingga akhir.
+              </p>
+            </article>
+          </li>
+
+          <li class="timeline-entry reveal">
+            <div class="timeline-side">
+              <span class="timeline-year">2022</span>
+              <span class="timeline-period">09/2022 – 08/2024</span>
+              <span class="timeline-duration" data-en="2 yrs">2 thn</span>
+            </div>
+            <div class="timeline-rail" aria-hidden="true">
+              <span class="timeline-node"></span>
+            </div>
+            <article class="resume-item timeline-card">
+              <div class="timeline-card-top">
+                <span class="school">PT Qtasnim Digital Teknologi</span>
+                <span class="role-pill">Project Team Leader</span>
+              </div>
+              <div class="timeline-mobile-meta">
+                <svg width="13" height="13"><use href="#i-calendar"/></svg>
+                <span>09/2022 – 08/2024</span>
+                <span class="meta-sep">&middot;</span>
+                <span data-en="2 yrs">2 thn</span>
+              </div>
+              <h4>Mobile Developer (Project Team Leader)</h4>
+              <p data-en="Led the project team; maintained, built, and released enterprise apps and modules.">
+                Memimpin tim proyek; memelihara, membangun, dan merilis aplikasi serta modul enterprise.
+              </p>
+            </article>
+          </li>
+
+          <li class="timeline-entry reveal">
+            <div class="timeline-side">
+              <span class="timeline-year">2022</span>
+              <span class="timeline-period">06/2022 – 08/2022</span>
+              <span class="timeline-duration" data-en="3 mos">3 bln</span>
+            </div>
+            <div class="timeline-rail" aria-hidden="true">
+              <span class="timeline-node"></span>
+            </div>
+            <article class="resume-item timeline-card">
+              <div class="timeline-card-top">
+                <span class="school">PT Lumbung Mandiri Bersama</span>
+                <span class="role-pill" data-en="Contract">Kontrak</span>
+              </div>
+              <div class="timeline-mobile-meta">
+                <svg width="13" height="13"><use href="#i-calendar"/></svg>
+                <span>06/2022 – 08/2022</span>
+                <span class="meta-sep">&middot;</span>
+                <span data-en="3 mos">3 bln</span>
+              </div>
+              <h4>Flutter Developer</h4>
+              <p data-en="Flutter-based web platform: UI implementation and feature integration.">
+                Platform web berbasis Flutter: implementasi UI dan integrasi fitur.
+              </p>
+            </article>
+          </li>
+
+          <li class="timeline-entry reveal">
+            <div class="timeline-side">
+              <span class="timeline-year">2021</span>
+              <span class="timeline-period">03/2021 – 03/2022</span>
+              <span class="timeline-duration" data-en="1 yr">1 thn</span>
+            </div>
+            <div class="timeline-rail" aria-hidden="true">
+              <span class="timeline-node"></span>
+            </div>
+            <article class="resume-item timeline-card">
+              <div class="timeline-card-top">
+                <span class="school">PT Kasyr Sibernetika Indonesia</span>
+                <span class="role-pill" data-en="Contract · Start">Kontrak · Awal Karier</span>
+              </div>
+              <div class="timeline-mobile-meta">
+                <svg width="13" height="13"><use href="#i-calendar"/></svg>
+                <span>03/2021 – 03/2022</span>
+                <span class="meta-sep">&middot;</span>
+                <span data-en="1 yr">1 thn</span>
+              </div>
+              <h4>Programmer Support</h4>
+              <p data-en="Bug tracking and user support during trial monitoring.">
+                Pelacakan bug dan dukungan pengguna selama monitoring masa uji coba.
+              </p>
+            </article>
+          </li>
+        </ol>
 
         <h3 class="resume-subsection-title mt-lg reveal" data-en="Education &amp; Core Technologies">Pendidikan &amp; Teknologi Inti</h3>
         <div class="resume-grid">
