@@ -1069,11 +1069,42 @@ img {
   min-height: 150px;
 }
 
+.site-form input.is-invalid,
+.site-form textarea.is-invalid {
+  border-color: #d93025;
+  box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.14);
+}
+
+.field-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #c5221f;
+  min-height: 0;
+}
+
+.site-form button[disabled] {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
 .form-status {
   margin-top: 14px;
   font-size: 14px;
+  font-weight: 400;
   color: var(--primary);
   min-height: 22px;
+}
+
+.form-status.is-error {
+  color: #c5221f;
+}
+
+.form-status a {
+  text-decoration: underline;
+  font-weight: 600;
 }
 
 .site-contact-details {

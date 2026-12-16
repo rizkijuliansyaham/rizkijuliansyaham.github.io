@@ -190,41 +190,205 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 6. Contact Form (Static-Friendly mailto + Inline Feedback) & Copy Email
+  // 6. Contact Form (Bilingual Inline Validation + FormSubmit AJAX + Fallback)
   // ---------------------------------------------------------------------------
   var contactForm = document.getElementById("contact-form");
   var formStatus = document.getElementById("form-status");
+  var submitBtn = document.getElementById("contact-submit");
+  var nameInput = document.getElementById("contact-name");
+  var emailInput = document.getElementById("contact-email");
+  var subjectInput = document.getElementById("contact-subject");
+  var messageInput = document.getElementById("contact-message");
+  var errorName = document.getElementById("error-name");
+  var errorEmail = document.getElementById("error-email");
+  var errorMessage = document.getElementById("error-message");
+
+  var emailRegex = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/;
+
+  function setFieldError(input, errorEl, msg) {
+    if (!input || !errorEl) return;
+    if (msg) {
+      input.classList.add("is-invalid");
+      input.setAttribute("aria-invalid", "true");
+      errorEl.textContent = msg;
+    } else {
+      input.classList.remove("is-invalid");
+      input.removeAttribute("aria-invalid");
+      errorEl.textContent = "";
+    }
+  }
+
+  function validateForm() {
+    var valid = true;
+    var nameVal = (nameInput.value || "").trim();
+    var emailVal = (emailInput.value || "").trim();
+    var msgVal = (messageInput.value || "").trim();
+
+    if (!nameVal) {
+      setFieldError(
+        nameInput,
+        errorName,
+        currentLang === "en" ? "Please enter your name." : "Mohon masukkan nama Anda."
+      );
+      valid = false;
+    } else {
+      setFieldError(nameInput, errorName, "");
+    }
+
+    if (!emailVal) {
+      setFieldError(
+        emailInput,
+        errorEmail,
+        currentLang === "en" ? "Please enter your email address." : "Mohon masukkan alamat email Anda."
+      );
+      valid = false;
+    } else if (!emailRegex.test(emailVal)) {
+      setFieldError(
+        emailInput,
+        errorEmail,
+        currentLang === "en"
+          ? "Please enter a valid email address (e.g. name@domain.com)."
+          : "Format email tidak valid (contoh: nama@domain.com)."
+      );
+      valid = false;
+    } else {
+      setFieldError(emailInput, errorEmail, "");
+    }
+
+    if (!msgVal) {
+      setFieldError(
+        messageInput,
+        errorMessage,
+        currentLang === "en" ? "Please write your message." : "Mohon tuliskan pesan Anda."
+      );
+      valid = false;
+    } else {
+      setFieldError(messageInput, errorMessage, "");
+    }
+
+    return valid;
+  }
+
+  if (nameInput) {
+    nameInput.addEventListener("input", function () {
+      setFieldError(nameInput, errorName, "");
+    });
+  }
+  if (emailInput) {
+    emailInput.addEventListener("input", function () {
+      setFieldError(emailInput, errorEmail, "");
+    });
+  }
+  if (messageInput) {
+    messageInput.addEventListener("input", function () {
+      setFieldError(messageInput, errorMessage, "");
+    });
+  }
 
   if (contactForm) {
     contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = (document.getElementById("contact-name").value || "").trim();
-      var email = (document.getElementById("contact-email").value || "").trim();
-      var subject = (document.getElementById("contact-subject").value || "").trim();
-      var message = (document.getElementById("contact-message").value || "").trim();
-
-      var mailSubject = subject || (currentLang === "en" ? "Mobile Project Collaboration" : "Kolaborasi Proyek Mobile");
-      var bodyLines = [
-        (currentLang === "en" ? "Name: " : "Nama: ") + name,
-        "Email: " + email,
-        "",
-        message
-      ];
-
-      var mailtoUrl =
-        "mailto:rizki.juliansyah.a.m@gmail.com?subject=" +
-        encodeURIComponent(mailSubject) +
-        "&body=" +
-        encodeURIComponent(bodyLines.join("\n"));
-
-      window.location.href = mailtoUrl;
-
       if (formStatus) {
-        formStatus.textContent =
-          currentLang === "en"
-            ? "Opening your email client to send the message to rizki.juliansyah.a.m@gmail.com."
-            : "Membuka aplikasi email Anda untuk mengirim pesan ke rizki.juliansyah.a.m@gmail.com.";
+        formStatus.classList.remove("is-error");
+        formStatus.textContent = "";
       }
+
+      if (!validateForm()) {
+        var firstInvalid = contactForm.querySelector(".is-invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      var name = nameInput.value.trim();
+      var email = emailInput.value.trim();
+      var subject = (subjectInput.value || "").trim();
+      var message = messageInput.value.trim();
+      var honey = contactForm.querySelector('input[name="_honey"]');
+      if (honey && honey.value) return;
+
+      var mailSubject =
+        subject ||
+        (currentLang === "en" ? "Portfolio Inquiry — " + name : "Pesan dari Website — " + name);
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = currentLang === "en" ? "Sending..." : "Mengirim...";
+      }
+
+      fetch("https://formsubmit.co/ajax/rizki.juliansyah.a.m@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          _replyto: email,
+          _subject: mailSubject,
+          message: message
+        })
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && (data.success === "true" || data.success === true)) {
+            contactForm.reset();
+            if (formStatus) {
+              formStatus.classList.remove("is-error");
+              formStatus.textContent =
+                currentLang === "en"
+                  ? "Thank you! Your message has been sent to Rizki."
+                  : "Terima kasih! Pesan Anda berhasil dikirim ke Rizki.";
+            }
+          } else {
+            throw new Error("Submit failed");
+          }
+        })
+        .catch(function () {
+          var bodyText =
+            (currentLang === "en" ? "Name: " : "Nama: ") +
+            name +
+            "\nEmail: " +
+            email +
+            "\n\n" +
+            message;
+          var gmailUrl =
+            "https://mail.google.com/mail/?view=cm&to=rizki.juliansyah.a.m@gmail.com&su=" +
+            encodeURIComponent(mailSubject) +
+            "&body=" +
+            encodeURIComponent(bodyText);
+          var mailtoUrl =
+            "mailto:rizki.juliansyah.a.m@gmail.com?subject=" +
+            encodeURIComponent(mailSubject) +
+            "&body=" +
+            encodeURIComponent(bodyText);
+
+          if (formStatus) {
+            formStatus.classList.add("is-error");
+            formStatus.innerHTML =
+              currentLang === "en"
+                ? 'Could not send directly right now. Send via <a href="' +
+                  gmailUrl +
+                  '" target="_blank" rel="noopener noreferrer">Gmail Web</a> or <a href="' +
+                  mailtoUrl +
+                  '">Email App</a>.'
+                : 'Gagal mengirim otomatis saat ini. Kirim lewat <a href="' +
+                  gmailUrl +
+                  '" target="_blank" rel="noopener noreferrer">Gmail Web</a> atau <a href="' +
+                  mailtoUrl +
+                  '">Aplikasi Email</a>.';
+          }
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent =
+              currentLang === "en" ? "Send Message" : "Kirim Pesan";
+          }
+        });
     });
   }
 

@@ -570,24 +570,28 @@
         <div class="contact-grid">
           <div class="reveal">
             <h3 class="contact-col-title" data-en="Get In Touch">Kirim Pesan</h3>
-            <form id="contact-form" class="site-form">
+            <form id="contact-form" class="site-form" novalidate>
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
               <div class="form-group">
                 <label for="contact-name" data-en="Your Name">Nama Anda</label>
-                <input id="contact-name" type="text" required placeholder="Nama lengkap Anda" data-en-placeholder="Your full name">
+                <input id="contact-name" name="name" type="text" required autocomplete="name" placeholder="Nama lengkap Anda" data-en-placeholder="Your full name">
+                <span id="error-name" class="field-error" aria-live="polite"></span>
               </div>
               <div class="form-group">
                 <label for="contact-email" data-en="Your Email">Email Anda</label>
-                <input id="contact-email" type="email" required placeholder="nama@perusahaan.com" data-en-placeholder="name@company.com">
+                <input id="contact-email" name="email" type="email" required autocomplete="email" placeholder="nama@perusahaan.com" data-en-placeholder="name@company.com">
+                <span id="error-email" class="field-error" aria-live="polite"></span>
               </div>
               <div class="form-group">
                 <label for="contact-subject" data-en="Subject (Optional)">Subjek (Opsional)</label>
-                <input id="contact-subject" type="text" placeholder="Kolaborasi proyek Flutter" data-en-placeholder="Flutter project collaboration">
+                <input id="contact-subject" name="subject" type="text" placeholder="Kolaborasi proyek Flutter" data-en-placeholder="Flutter project collaboration">
               </div>
               <div class="form-group">
                 <label for="contact-message" data-en="Your Message">Pesan Anda</label>
-                <textarea id="contact-message" rows="6" required placeholder="Ceritakan kebutuhan proyek atau kolaborasi Anda..." data-en-placeholder="Tell me about your project or collaboration idea..."></textarea>
+                <textarea id="contact-message" name="message" rows="6" required placeholder="Ceritakan kebutuhan proyek atau kolaborasi Anda..." data-en-placeholder="Tell me about your project or collaboration idea..."></textarea>
+                <span id="error-message" class="field-error" aria-live="polite"></span>
               </div>
-              <button type="submit" class="btn btn-primary" data-en="Send Message">Kirim Pesan</button>
+              <button id="contact-submit" type="submit" class="btn btn-primary" data-en="Send Message">Kirim Pesan</button>
               <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
             </form>
           </div>
