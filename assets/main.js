@@ -346,38 +346,38 @@
         submitBtn.textContent = currentLang === "en" ? "Sending..." : "Mengirim...";
       }
 
-      fetch("https://formsubmit.co/ajax/ac528d7f5646d7935dad9950ec126861", {
+      fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json"
         },
         body: JSON.stringify({
-          Nama: name,
-          Email: email,
-          Subjek: subject || (currentLang === "en" ? "Project Inquiry" : "Pertanyaan / Kolaborasi"),
-          Pesan: message,
-          _replyto: email,
-          _subject: mailSubject,
-          _template: "table"
+          access_key: "1497d818-c7df-4043-8787-8473e7735b0a",
+          from_name: "devq.my.id",
+          subject: mailSubject,
+          name: name,
+          email: email,
+          message: message,
+          botcheck: ""
         })
       })
         .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          if (data && (data.success === "true" || data.success === true)) {
-            contactForm.reset();
-            if (formStatus) {
-              formStatus.classList.remove("is-error");
-              formStatus.textContent =
-                currentLang === "en"
-                  ? "Thank you! Your message has been sent directly to Rizki."
-                  : "Terima kasih! Pesan Anda berhasil dikirim ke Rizki.";
+          return res.json().then(function (data) {
+            if (!res.ok || !data || !data.success) {
+              throw new Error((data && data.message) || "HTTP " + res.status);
             }
-          } else {
-            throw new Error((data && data.message) || "Submit failed");
+            return data;
+          });
+        })
+        .then(function () {
+          contactForm.reset();
+          if (formStatus) {
+            formStatus.classList.remove("is-error");
+            formStatus.textContent =
+              currentLang === "en"
+                ? "Thank you! Your message has been sent directly to Rizki."
+                : "Terima kasih! Pesan Anda berhasil dikirim ke Rizki.";
           }
         })
         .catch(function () {
