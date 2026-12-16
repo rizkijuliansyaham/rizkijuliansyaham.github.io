@@ -307,16 +307,27 @@
       if (honey && honey.value) return;
 
       var mailSubject =
-        subject ||
-        (currentLang === "en" ? "Portfolio Inquiry — " + name : "Pesan dari Website — " + name);
+        "[devq.my.id] " +
+        (subject || (currentLang === "en" ? "Project Inquiry" : "Pertanyaan / Kolaborasi")) +
+        " — " +
+        name;
 
       var bodyText =
-        (currentLang === "en" ? "Name: " : "Nama: ") +
-        name +
-        "\nEmail: " +
-        email +
-        "\n\n" +
-        message;
+        currentLang === "en"
+          ? "Hi Rizki,\n\n" +
+            message +
+            "\n\n---\nSent via devq.my.id\nFrom: " +
+            name +
+            " (" +
+            email +
+            ")"
+          : "Halo Rizki,\n\n" +
+            message +
+            "\n\n---\nDikirim melalui devq.my.id\nPengirim: " +
+            name +
+            " (" +
+            email +
+            ")";
 
       var gmailUrl =
         "https://mail.google.com/mail/?view=cm&fs=1&to=rizki.juliansyah.a.m@gmail.com&su=" +
@@ -336,16 +347,16 @@
         formStatus.classList.remove("is-error");
         formStatus.innerHTML =
           currentLang === "en"
-            ? 'Message draft opened in Gmail Web. If it did not open, use <a href="' +
+            ? 'Draft opened in Gmail Web. Didn\'t open? <a href="' +
               gmailUrl +
-              '" target="_blank" rel="noopener noreferrer">Open Gmail Web</a> or <a href="' +
+              '" target="_blank" rel="noopener noreferrer">Open Gmail Web</a> &middot; <a href="' +
               mailtoUrl +
-              '">Email App</a>.'
-            : 'Draft pesan dibuka di Gmail Web. Jika tab tidak terbuka otomatis, klik <a href="' +
+              '">Use Email App</a>'
+            : 'Draft pesan sudah dibuka di Gmail Web. Tidak terbuka? <a href="' +
               gmailUrl +
-              '" target="_blank" rel="noopener noreferrer">Buka Gmail Web</a> atau <a href="' +
+              '" target="_blank" rel="noopener noreferrer">Buka Gmail Web</a> &middot; <a href="' +
               mailtoUrl +
-              '">Aplikasi Email</a>.';
+              '">Gunakan Aplikasi Email</a>';
       }
     });
   }

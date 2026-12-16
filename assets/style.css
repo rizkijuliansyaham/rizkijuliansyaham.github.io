@@ -1090,6 +1090,12 @@ img {
   transform: none;
 }
 
+.form-hint {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .form-status {
   margin-top: 14px;
   font-size: 14px;
