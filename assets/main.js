@@ -14,6 +14,11 @@
     el.setAttribute("data-id-placeholder", el.getAttribute("placeholder") || "");
   });
 
+  var titleEls = document.querySelectorAll("[data-en-title]");
+  titleEls.forEach(function (el) {
+    el.setAttribute("data-id-title", el.getAttribute("title") || "");
+  });
+
   var langButtons = document.querySelectorAll(".lang-switch button");
   var currentLang = "id";
 
@@ -32,6 +37,15 @@
         currentLang === "en"
           ? el.getAttribute("data-en-placeholder")
           : el.getAttribute("data-id-placeholder")
+      );
+    });
+
+    titleEls.forEach(function (el) {
+      el.setAttribute(
+        "title",
+        currentLang === "en"
+          ? el.getAttribute("data-en-title")
+          : el.getAttribute("data-id-title")
       );
     });
 
