@@ -341,23 +341,69 @@
         "&body=" +
         encodeURIComponent(bodyText);
 
-      window.open(gmailUrl, "_blank", "noopener,noreferrer");
-
-      if (formStatus) {
-        formStatus.classList.remove("is-error");
-        formStatus.innerHTML =
-          currentLang === "en"
-            ? 'Draft opened in Gmail Web. Didn\'t open? <a href="' +
-              gmailUrl +
-              '" target="_blank" rel="noopener noreferrer">Open Gmail Web</a> &middot; <a href="' +
-              mailtoUrl +
-              '">Use Email App</a>'
-            : 'Draft pesan sudah dibuka di Gmail Web. Tidak terbuka? <a href="' +
-              gmailUrl +
-              '" target="_blank" rel="noopener noreferrer">Buka Gmail Web</a> &middot; <a href="' +
-              mailtoUrl +
-              '">Gunakan Aplikasi Email</a>';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = currentLang === "en" ? "Sending..." : "Mengirim...";
       }
+
+      fetch("https://formsubmit.co/ajax/ac528d7f5646d7935dad9950ec126861", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          Nama: name,
+          Email: email,
+          Subjek: subject || (currentLang === "en" ? "Project Inquiry" : "Pertanyaan / Kolaborasi"),
+          Pesan: message,
+          _replyto: email,
+          _subject: mailSubject,
+          _template: "table"
+        })
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && (data.success === "true" || data.success === true)) {
+            contactForm.reset();
+            if (formStatus) {
+              formStatus.classList.remove("is-error");
+              formStatus.textContent =
+                currentLang === "en"
+                  ? "Thank you! Your message has been sent directly to Rizki."
+                  : "Terima kasih! Pesan Anda berhasil dikirim ke Rizki.";
+            }
+          } else {
+            throw new Error((data && data.message) || "Submit failed");
+          }
+        })
+        .catch(function () {
+          if (formStatus) {
+            formStatus.classList.add("is-error");
+            formStatus.innerHTML =
+              currentLang === "en"
+                ? 'Could not send directly right now. Send via <a href="' +
+                  gmailUrl +
+                  '" target="_blank" rel="noopener noreferrer">Gmail Web</a> &middot; <a href="' +
+                  mailtoUrl +
+                  '">Email App</a>.'
+                : 'Belum bisa mengirim langsung saat ini. Kirim lewat <a href="' +
+                  gmailUrl +
+                  '" target="_blank" rel="noopener noreferrer">Gmail Web</a> &middot; <a href="' +
+                  mailtoUrl +
+                  '">Aplikasi Email</a>.';
+          }
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent =
+              currentLang === "en" ? "Send Message" : "Kirim Pesan";
+          }
+        });
     });
   }
 
