@@ -310,85 +310,43 @@
         subject ||
         (currentLang === "en" ? "Portfolio Inquiry — " + name : "Pesan dari Website — " + name);
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = currentLang === "en" ? "Sending..." : "Mengirim...";
+      var bodyText =
+        (currentLang === "en" ? "Name: " : "Nama: ") +
+        name +
+        "\nEmail: " +
+        email +
+        "\n\n" +
+        message;
+
+      var gmailUrl =
+        "https://mail.google.com/mail/?view=cm&fs=1&to=rizki.juliansyah.a.m@gmail.com&su=" +
+        encodeURIComponent(mailSubject) +
+        "&body=" +
+        encodeURIComponent(bodyText);
+
+      var mailtoUrl =
+        "mailto:rizki.juliansyah.a.m@gmail.com?subject=" +
+        encodeURIComponent(mailSubject) +
+        "&body=" +
+        encodeURIComponent(bodyText);
+
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+
+      if (formStatus) {
+        formStatus.classList.remove("is-error");
+        formStatus.innerHTML =
+          currentLang === "en"
+            ? 'Message draft opened in Gmail Web. If it did not open, use <a href="' +
+              gmailUrl +
+              '" target="_blank" rel="noopener noreferrer">Open Gmail Web</a> or <a href="' +
+              mailtoUrl +
+              '">Email App</a>.'
+            : 'Draft pesan dibuka di Gmail Web. Jika tab tidak terbuka otomatis, klik <a href="' +
+              gmailUrl +
+              '" target="_blank" rel="noopener noreferrer">Buka Gmail Web</a> atau <a href="' +
+              mailtoUrl +
+              '">Aplikasi Email</a>.';
       }
-
-      fetch("https://formsubmit.co/ajax/rizki.juliansyah.a.m@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          name: name,
-          email: email,
-          _replyto: email,
-          _subject: mailSubject,
-          message: message
-        })
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          if (data && (data.success === "true" || data.success === true)) {
-            contactForm.reset();
-            if (formStatus) {
-              formStatus.classList.remove("is-error");
-              formStatus.textContent =
-                currentLang === "en"
-                  ? "Thank you! Your message has been sent to Rizki."
-                  : "Terima kasih! Pesan Anda berhasil dikirim ke Rizki.";
-            }
-          } else {
-            throw new Error("Submit failed");
-          }
-        })
-        .catch(function () {
-          var bodyText =
-            (currentLang === "en" ? "Name: " : "Nama: ") +
-            name +
-            "\nEmail: " +
-            email +
-            "\n\n" +
-            message;
-          var gmailUrl =
-            "https://mail.google.com/mail/?view=cm&to=rizki.juliansyah.a.m@gmail.com&su=" +
-            encodeURIComponent(mailSubject) +
-            "&body=" +
-            encodeURIComponent(bodyText);
-          var mailtoUrl =
-            "mailto:rizki.juliansyah.a.m@gmail.com?subject=" +
-            encodeURIComponent(mailSubject) +
-            "&body=" +
-            encodeURIComponent(bodyText);
-
-          if (formStatus) {
-            formStatus.classList.add("is-error");
-            formStatus.innerHTML =
-              currentLang === "en"
-                ? 'Could not send directly right now. Send via <a href="' +
-                  gmailUrl +
-                  '" target="_blank" rel="noopener noreferrer">Gmail Web</a> or <a href="' +
-                  mailtoUrl +
-                  '">Email App</a>.'
-                : 'Gagal mengirim otomatis saat ini. Kirim lewat <a href="' +
-                  gmailUrl +
-                  '" target="_blank" rel="noopener noreferrer">Gmail Web</a> atau <a href="' +
-                  mailtoUrl +
-                  '">Aplikasi Email</a>.';
-          }
-        })
-        .finally(function () {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent =
-              currentLang === "en" ? "Send Message" : "Kirim Pesan";
-          }
-        });
     });
   }
 
